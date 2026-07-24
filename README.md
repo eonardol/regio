@@ -1,19 +1,30 @@
 # Regio
 
-A lightweight screenshot tool for Linux Mint inspired by the Windows 11 Snipping Tool.
+![Regio Screenshot](assets/regio-screenshot.png)
+
+A lightweight screenshot tool inspired by the Windows 11 Snipping Tool.
+Built specifically for Linux Mint, but it may work on other Desktop Environments (currently untested).
 Includes OCR via Tesseract and system tray integration.
+
+## Demo
+
+**Standard Capture**
+![Standard Image Copy](assets/regio-copy.gif)
+
+**Text Recognition (OCR)**
+![OCR Feature](assets/regio-ocr.gif)
 
 ## Features
 
-- System tray icon with context menu
-- Direct capture mode: `regio --capture`
-- Fullscreen overlay with crosshair cursor for region selection
-- Live preview of selected area before saving
-- Optical Character Recognition (OCR) via Tesseract — select a region, press OCR,
-  text is copied to clipboard
-- Copy to clipboard or save as PNG via file dialog
-- Minimal GTK3 interface — no bloated dependencies
-- Localized in 5 languages: Italiano, Español, Français, Deutsch, Português
+- **Extremely easy and immediate to use**
+- **Optical Character Recognition (OCR)** via Tesseract — select a region, press OCR, text is copied to clipboard
+- **Fullscreen overlay** with crosshair cursor for precise region selection
+- **Live preview** of the selected area before copying or saving
+- **Copy to clipboard or save as PNG** via file dialog
+- **Direct capture mode:** `regio --capture` (with single-instance IPC to prevent duplicate processes)
+- **System tray integration** with context menu and **Start at login** (autostart) option
+- **Minimal GTK3 interface** — no bloated dependencies
+- **Localized in 5 languages:** Italiano, Español, Français, Deutsch, Português
 
 ## Dependencies
 
@@ -76,7 +87,7 @@ Launches Regio in the system tray. Click **Capture screenshot** from the tray me
 regio --capture
 ```
 
-Captures a region immediately and exits. Assign this to a system keyboard shortcut:
+Captures a region immediately. If Regio is already running in the background, this command safely signals the existing instance via IPC instead of launching a duplicate process. Assign this to a system keyboard shortcut:
 
 **Linux Mint / Cinnamon:** System Settings → Keyboard → Shortcuts → Custom Shortcuts → Add custom shortcut. Set command to `regio --capture` and choose any key combination.
 

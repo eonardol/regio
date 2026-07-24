@@ -111,10 +111,14 @@ fn trigger_capture(state: Rc<RefCell<AppState>>) {
     };
 
     let s = Rc::clone(&state);
+    let s2 = Rc::clone(&state);
     let overlay = Overlay::new(
         rgba.clone(), w, h,
         move |sel: Selection| on_selection(sel, Rc::clone(&s), || {}),
-        move || {},
+        move || {
+            s2.borrow_mut().overlay = None;
+            s2.borrow_mut().captured_image = None;
+        },
     );
 
     let mut app = state.borrow_mut();

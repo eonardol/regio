@@ -84,7 +84,6 @@ impl Overlay {
                 | gdk::EventMask::KEY_PRESS_MASK,
         );
         evbox.set_can_focus(true);
-        evbox.grab_focus();
 
         let on_selection = Rc::new(on_selection);
         let on_cancel = Rc::new(on_cancel);
@@ -220,6 +219,7 @@ impl Overlay {
 
         window.show_all();
         window.present();
+        evbox.grab_focus();
 
         if let Some(gdk_win) = window.window() {
             if let Some(cursor) = gdk::Cursor::for_display(&window.display(), gdk::CursorType::Crosshair) {

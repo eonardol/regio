@@ -337,9 +337,23 @@ impl Toolbar {
 
         {
             let win = window.clone();
+            let cb = callback.clone();
             cancel_btn.connect_clicked(move |_| {
-                callback(ToolbarAction::Cancelled);
+                cb(ToolbarAction::Cancelled);
                 win.close();
+            });
+        }
+
+        // ESC key to cancel
+        {
+            let win = window.clone();
+            let cb = callback.clone();
+            window.connect_key_press_event(move |_, event| {
+                if event.keyval() == gdk::keys::constants::Escape {
+                    cb(ToolbarAction::Cancelled);
+                    win.close();
+                }
+                glib::Propagation::Stop
             });
         }
 

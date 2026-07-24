@@ -27,6 +27,7 @@ fn get_socket_path() -> std::path::PathBuf {
 fn main() {
     tr::tr_init!("/usr/share/locale");
     gtk::init().expect("GTK init failed");
+    gtk::Window::set_default_icon_name("io.github.eonardol.regio");
 
     let args: Vec<String> = std::env::args().collect();
     let capture_mode = args.len() > 1 && args[1] == "--capture";
@@ -118,12 +119,13 @@ fn main() {
                     tray::TrayAction::About => {
                         let dialog = gtk::MessageDialog::new::<gtk::Window>(None, gtk::DialogFlags::empty(), gtk::MessageType::Info, gtk::ButtonsType::Close, "");
                         dialog.set_title("Regio");
+                        dialog.set_icon_name(Some("io.github.eonardol.regio"));
                         let version = env!("CARGO_PKG_VERSION");
                         let text = format!(
                             "<b>Regio v{version}</b>\n\n\
                              {}\n\n\
                              <small>Built with DeepSeek V4 Flash via OpenCode</small>",
-                            tr::tr!("A screenshot tool for Linux with OCR.")
+                             tr::tr!("A screenshot tool for Linux Mint inspired by Windows")
                         );
                         dialog.set_markup(&text);
                         dialog.connect_response(|dialog, _| dialog.close());

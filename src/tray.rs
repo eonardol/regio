@@ -12,6 +12,48 @@ pub enum TrayAction {
 
 struct TrayIcon {
     tx: mpsc::Sender<TrayAction>,
+    autostart_enabled: bool,
+}
+
+fn autostart_path() -> std::path::PathBuf {
+    let mut path = if let Ok(val) = std::env::var("XDG_CONFIG_HOME") {
+        if !val.is_empty() {
+            std::path::PathBuf::from(val)
+        } else {
+            let mut p = std::path::PathBuf::from(std::env::var("HOME").unwrap_or_else(|_| "/".to_string()));
+            p.push(".config");
+            p
+        }
+    } else {
+        let mut p = std::path::PathBuf::from(std::env::var("HOME").unwrap_or_else(|_| "/".to_string()));
+        p.push(".config");
+        p
+    };
+    path.push("autostart");
+    path.push("io.github.eonardol.regio.desktop");
+    path
+}
+
+fn toggle_autostart(enable: bool) {
+    let path = autostart_path();
+    if enable {
+        if let Some(parent) = path.parent() {
+            let _ = std::fs::create_dir_all(parent);
+        }
+        let desktop_file = r#"[Desktop Entry]
+Name=Regio
+Comment=A screenshot tool for Linux Mint inspired by Windows
+Exec=regio
+Icon=io.github.eonardol.regio
+Terminal=false
+Type=Application
+Categories=Utility;
+X-GNOME-Autostart-enabled=true
+"#;
+        let _ = std::fs::write(path, desktop_file);
+    } else {
+        let _ = std::fs::remove_file(path);
+    }
 }
 
 impl ksni::Tray for TrayIcon {
@@ -26,7 +68,7 @@ impl ksni::Tray for TrayIcon {
     fn tool_tip(&self) -> ToolTip {
         ToolTip {
             title: format!("Regio v{}", VERSION),
-            description: tr::tr!("A screenshot tool for Linux with OCR.").to_string(),
+            description: tr::tr!("A screenshot tool for Linux Mint inspired by Windows").to_string(),
             icon_name: "io.github.eonardol.regio".into(),
             icon_pixmap: self.icon_pixmap(),
         }
@@ -70,6 +112,16 @@ impl ksni::Tray for TrayIcon {
             }
             .into(),
             MenuItem::Separator,
+            CheckmarkItem {
+                label: tr::tr!("Start at Login").to_string(),
+                checked: self.autostart_enabled,
+                activate: Box::new(move |this: &mut Self| {
+                    this.autostart_enabled = !this.autostart_enabled;
+                    toggle_autostart(this.autostart_enabled);
+                }),
+                ..Default::default()
+            }.into(),
+            MenuItem::Separator,
             StandardItem {
                 label: format!("{} v{}", tr::tr!("About Regio"), VERSION),
                 activate: Box::new(move |_this: &mut Self| {
@@ -99,7 +151,10 @@ pub struct Tray {
 impl Tray {
     pub fn new() -> Self {
         let (tx, rx) = mpsc::channel();
-        let tray_icon = TrayIcon { tx };
+        let tray_icon = TrayIcon { 
+            tx,
+            autostart_enabled: autostart_path().exists(),
+        };
         let handle = tray_icon.spawn().expect("Failed to create tray icon");
         Self {
             _handle: handle,

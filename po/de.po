@@ -21,8 +21,8 @@ msgid "Capture cancelled"
 msgstr "Aufnahme abgebrochen"
 
 #: main.rs
-msgid "A screenshot tool for Linux with OCR."
-msgstr "Ein Screenshot-Werkzeug für Linux mit OCR."
+msgid "A screenshot tool for Linux Mint inspired by Windows"
+msgstr "Ein Screenshot-Tool für Linux Mint, inspiriert von Windows"
 
 #: overlay.rs
 msgid "Regio Screenshot"
@@ -71,3 +71,8 @@ msgstr "Kopiert"
 #: tray.rs
 msgid "About Regio v{}"
 msgstr "Über Regio v{}"
+
+#: tray.rs
+msgid "Start at Login"
+msgstr "Beim Anmelden starten"
+

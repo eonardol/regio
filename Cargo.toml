@@ -26,6 +26,10 @@ assets = [
     ["data/io.github.eonardol.regio.capture.desktop", "usr/share/applications/", "644"],
     ["data/io.github.eonardol.regio.metainfo.xml", "usr/share/metainfo/", "644"],
     ["data/locale/it/LC_MESSAGES/regio.mo", "usr/share/locale/it/LC_MESSAGES/", "644"],
+    ["data/locale/es/LC_MESSAGES/regio.mo", "usr/share/locale/es/LC_MESSAGES/", "644"],
+    ["data/locale/fr/LC_MESSAGES/regio.mo", "usr/share/locale/fr/LC_MESSAGES/", "644"],
+    ["data/locale/de/LC_MESSAGES/regio.mo", "usr/share/locale/de/LC_MESSAGES/", "644"],
+    ["data/locale/pt/LC_MESSAGES/regio.mo", "usr/share/locale/pt/LC_MESSAGES/", "644"],
 ]
 
 [dependencies]

@@ -32,7 +32,7 @@ impl Toolbar {
         window.set_skip_taskbar_hint(true);
         window.set_skip_pager_hint(true);
         window.set_type_hint(gdk::WindowTypeHint::Utility);
-        window.set_resizable(true);
+        window.set_resizable(false);
 
         let vbox = GtkBox::new(Orientation::Vertical, 6);
         vbox.set_spacing(6);
@@ -95,6 +95,7 @@ impl Toolbar {
 
         let preview_frame = Frame::new(None);
         preview_frame.set_shadow_type(gtk::ShadowType::EtchedIn);
+        preview_frame.set_halign(gtk::Align::Center);
         preview_frame.add(&da);
         vbox.pack_start(&preview_frame, false, false, 0);
 
@@ -225,8 +226,10 @@ impl Toolbar {
 
             let toast_frame2 = toast_frame.clone();
             let toast_label2 = toast_label.clone();
+            let win2 = window.clone();
 
             ocr_btn.connect_clicked(move |_| {
+                let win3 = win2.clone();
                 let (tx, rx) = mpsc::channel::<String>();
 
                 btn.set_sensitive(false);
@@ -308,6 +311,13 @@ impl Toolbar {
                         };
                         tl.set_markup(&format!("✓ {}: <i>{}</i>", tr::tr!("Copied"), snippet));
                         tf.show();
+                        let win4 = win3.clone();
+                        glib::idle_add_local(move || {
+                            win4.set_resizable(true);
+                            win4.resize(1, 1);
+                            win4.set_resizable(false);
+                            glib::ControlFlow::Break
+                        });
                     }
 
                     glib::ControlFlow::Break

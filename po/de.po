@@ -1,0 +1,73 @@
+# Regio - Screenshot tool
+# Copyright (C) 2026 Leonardo
+# This file is distributed under the same license as the regio package.
+# Leonardo <eonardol@users.noreply.github.com>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: regio 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/eonardol/regio/issues\n"
+"POT-Creation-Date: 2026-07-24\n"
+"PO-Revision-Date: 2026-07-24\n"
+"Last-Translator: Leonardo <eonardol@users.noreply.github.com>\n"
+"Language-Team: German <de@li.org>\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: main.rs
+msgid "Capture cancelled"
+msgstr "Aufnahme abgebrochen"
+
+#: main.rs
+msgid "A screenshot tool for Linux with OCR."
+msgstr "Ein Screenshot-Werkzeug für Linux mit OCR."
+
+#: overlay.rs
+msgid "Regio Screenshot"
+msgstr "Regio Bildschirmfoto"
+
+#: toolbar.rs
+msgid "Copy"
+msgstr "Kopieren"
+
+#: toolbar.rs
+msgid "Save"
+msgstr "Speichern"
+
+#: toolbar.rs
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: toolbar.rs
+msgid "Save screenshot"
+msgstr "Screenshot speichern"
+
+#: toolbar.rs
+msgid "PNG Image"
+msgstr "PNG-Bild"
+
+#: tray.rs
+msgid "Capture screenshot"
+msgstr "Screenshot aufnehmen"
+
+#: tray.rs
+msgid "Quit"
+msgstr "Beenden"
+
+#: toolbar.rs
+msgid "OCR"
+msgstr "OCR"
+
+#: toolbar.rs
+msgid "Scanning…"
+msgstr "Scannen…"
+
+#: toolbar.rs
+msgid "Copied"
+msgstr "Kopiert"
+
+#: tray.rs
+msgid "About Regio v{}"
+msgstr "Über Regio v{}"

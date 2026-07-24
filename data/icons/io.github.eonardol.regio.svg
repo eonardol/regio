@@ -1,8 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-  <rect x="8" y="8" width="112" height="112" rx="16" ry="16" fill="#4A90D9"/>
-  <rect x="28" y="36" width="72" height="54" rx="4" ry="4" fill="#E8F0FE" stroke="#2C5F9E" stroke-width="2"/>
-  <path d="M100 36 L100 56 L80 56 L80 36 Z" fill="#E8F0FE" stroke="#2C5F9E" stroke-width="2"/>
-  <circle cx="52" cy="68" r="8" fill="none" stroke="#4A90D9" stroke-width="2.5"/>
-  <path d="M57 73 L68 84" stroke="#4A90D9" stroke-width="2.5" stroke-linecap="round"/>
-  <circle cx="76" cy="52" r="4" fill="#FFD700"/>
+  <rect x="18" y="18" width="92" height="92" rx="12" ry="12"
+        fill="none" stroke="#222" stroke-width="4" stroke-dasharray="8,6"/>
+  <rect x="10" y="10" width="16" height="16" rx="3" ry="3" fill="#3584e4"/>
+  <rect x="102" y="10" width="16" height="16" rx="3" ry="3" fill="#3584e4"/>
+  <rect x="10" y="102" width="16" height="16" rx="3" ry="3" fill="#3584e4"/>
+  <rect x="102" y="102" width="16" height="16" rx="3" ry="3" fill="#3584e4"/>
+  <text x="64" y="80" font-family="sans-serif" font-size="48" font-weight="bold"
+        fill="#3584e4" text-anchor="middle">R</text>
 </svg>

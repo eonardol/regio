@@ -3,6 +3,16 @@
   <id>io.github.eonardol.regio</id>
   <name>Regio</name>
   <summary>Capture screen regions like Windows 11</summary>
+  <name xml:lang="it">Regio</name>
+  <summary xml:lang="it">Cattura porzioni di schermo come Windows 11</summary>
+  <name xml:lang="es">Regio</name>
+  <summary xml:lang="es">Captura porciones de pantalla como Windows 11</summary>
+  <name xml:lang="fr">Regio</name>
+  <summary xml:lang="fr">Capturez des portions d'écran comme Windows 11</summary>
+  <name xml:lang="de">Regio</name>
+  <summary xml:lang="de">Bildschirmausschnitte erfassen wie Windows 11</summary>
+  <name xml:lang="pt">Regio</name>
+  <summary xml:lang="pt">Capture porções do ecrã como no Windows 11</summary>
   <developer_name>Leonardo</developer_name>
   <provides>
     <modalias>io.github.eonardol.regio.capture.desktop</modalias>
@@ -21,5 +31,20 @@
   <content_rating type="oars-1.1"/>
   <description>
     <p>Regio is a lightweight screenshot tool for Linux Mint inspired by the Windows 11 Snipping Tool. Features system tray icon (for background use) and direct capture mode via `regio --capture` (for keyboard shortcuts). Includes region selection overlay with crosshair cursor, image preview in toolbar, OCR via Tesseract, and quick copy/save actions.</p>
+  </description>
+  <description xml:lang="it">
+    <p>Regio è un leggero strumento per screenshot per Linux Mint ispirato a Strumento di cattura di Windows 11. Offre icona nella barra delle applicazioni (per uso in background) e modalità di cattura diretta tramite `regio --capture` (per scorciatoie da tastiera). Include overlay di selezione con cursore a mirino, anteprima immagine nella barra degli strumenti, OCR tramite Tesseract e azioni rapide di copia/salvataggio.</p>
+  </description>
+  <description xml:lang="es">
+    <p>Regio es una herramienta ligera de captura de pantalla para Linux Mint inspirada en la Herramienta de recortes de Windows 11. Incluye icono en la bandeja del sistema (para uso en segundo plano) y modo de captura directa mediante `regio --capture` (para atajos de teclado). Dispone de superposición de selección con cursor de mira, vista previa de imagen en la barra de herramientas, OCR mediante Tesseract y acciones rápidas de copiar/guardar.</p>
+  </description>
+  <description xml:lang="fr">
+    <p>Regio est un outil de capture d'écran léger pour Linux Mint inspiré de l'outil Capture d'écran de Windows 11. Il offre une icône dans la barre d'état système (pour une utilisation en arrière-plan) et un mode de capture directe via `regio --capture` (pour les raccourcis clavier). Comprend une superposition de sélection avec curseur en croix, un aperçu d'image dans la barre d'outils, OCR via Tesseract et des actions rapides de copie/sauvegarde.</p>
+  </description>
+  <description xml:lang="de">
+    <p>Regio ist ein leichtes Screenshot-Werkzeug für Linux Mint, inspiriert vom Ausschneide-Tool von Windows 11. Bietet ein Systemsymbol (für den Hintergrundbetrieb) und einen direkten Aufnahmemodus über `regio --capture` (für Tastenkombinationen). Enthält eine Auswahlüberlagerung mit Fadenkreuzcursor, Bildvorschau in der Symbolleiste, OCR über Tesseract und schnelle Kopier-/Speicheraktionen.</p>
+  </description>
+  <description xml:lang="pt">
+    <p>Regio é uma ferramenta leve de captura de ecrã para Linux Mint inspirada na Ferramenta de Recorte do Windows 11. Oferece ícone na bandeja do sistema (para uso em segundo plano) e modo de captura direta via `regio --capture` (para atalhos de teclado). Inclui sobreposição de seleção com cursor de mira, pré-visualização de imagem na barra de ferramentas, OCR via Tesseract e ações rápidas de copiar/guardar.</p>
   </description>
 </component>

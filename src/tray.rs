@@ -22,9 +22,9 @@ impl Tray {
     pub fn new() -> Self {
         let menu = Menu::new();
 
-        let capture_item = MenuItem::with_id("capture", &tr::tr!("Capture screenshot"), true, None);
-        let about_item = MenuItem::with_id("about", &tr::tr!("About Regio v{}", VERSION), true, None);
-        let quit_item = MenuItem::with_id("quit", &tr::tr!("Quit"), true, None);
+        let capture_item = MenuItem::with_id("capture", tr::tr!("Capture screenshot"), true, None);
+        let about_item = MenuItem::with_id("about", tr::tr!("About Regio v{}", VERSION), true, None);
+        let quit_item = MenuItem::with_id("quit", tr::tr!("Quit"), true, None);
         let sep1 = PredefinedMenuItem::separator();
         let sep2 = PredefinedMenuItem::separator();
 
@@ -38,7 +38,7 @@ impl Tray {
 
         let icon = create_tray_icon();
 
-        let tray_tooltip = format!("Regio v{} - Shift+F12 to capture", VERSION);
+        let tray_tooltip = format!("Regio v{} - Capture screen regions · OCR support", VERSION);
         let tray_icon = TrayIconBuilder::new()
             .with_menu(Box::new(menu))
             .with_tooltip(&tray_tooltip)
@@ -52,13 +52,8 @@ impl Tray {
             let tx = tx.clone();
             std::thread::spawn(move || {
                 loop {
-                    if let Ok(event) = TrayIconEvent::receiver().recv() {
-                        match event {
-                            TrayIconEvent::DoubleClick { .. } | TrayIconEvent::Click { .. } => {
-                                let _ = tx.send(TrayAction::Capture);
-                            }
-                            _ => {}
-                        }
+                    if let Ok(TrayIconEvent::DoubleClick { .. } | TrayIconEvent::Click { .. }) = TrayIconEvent::receiver().recv() {
+                        let _ = tx.send(TrayAction::Capture);
                     }
                 }
             });

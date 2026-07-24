@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Regio (Capture)
+Comment=Capture a screen region
+Name[it]=Regio (Cattura)
+Comment[it]=Cattura una porzione di schermo
+Exec=regio --capture
+Icon=io.github.eonardol.regio
+Terminal=false
+Type=Application
+Categories=Utility;Graphics;
+StartupNotify=false

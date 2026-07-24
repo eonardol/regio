@@ -1,8 +1,8 @@
 [Desktop Entry]
 Name=Regio
-Comment=Windows 11-like screenshot tool for Linux Mint
+Comment=Windows 11-like screenshot tool for Linux Mint with OCR
 Name[it]=Regio
-Comment[it]=Cattura porzioni di schermo come Windows 11
+Comment[it]=Cattura porzioni di schermo con OCR come Windows 11
 Exec=regio
 Icon=io.github.eonardol.regio
 Terminal=false

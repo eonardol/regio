@@ -1,15 +1,19 @@
 # Regio
 
 A lightweight screenshot tool for Linux Mint inspired by the Windows 11 Snipping Tool.
+Includes OCR via Tesseract and system tray integration.
 
 ## Features
 
 - System tray icon with context menu
-- Global hotkey: Shift+F12
+- Direct capture mode: `regio --capture`
 - Fullscreen overlay with crosshair cursor for region selection
 - Live preview of selected area before saving
+- Optical Character Recognition (OCR) via Tesseract — select a region, press OCR,
+  text is copied to clipboard
 - Copy to clipboard or save as PNG via file dialog
 - Minimal GTK3 interface — no bloated dependencies
+- Italian localization
 
 ## Dependencies
 
@@ -17,7 +21,8 @@ Ubuntu/Debian/Linux Mint:
 
 ```bash
 sudo apt install libgtk-3-dev libdbus-1-dev pkg-config \
-  libx11-dev libxdo-dev libayatana-appindicator3-dev
+  libx11-dev libayatana-appindicator3-dev \
+  libleptonica-dev libtesseract-dev tesseract-ocr tesseract-ocr-eng
 ```
 
 ## Build
@@ -31,11 +36,8 @@ cargo build --release
 ### Debian package (recommended)
 
 ```bash
-# Install cargo-deb first
 cargo install cargo-deb
-# Build the .deb
 cargo deb
-# Install
 sudo apt install ./target/debian/regio_1.0.0_amd64.deb
 ```
 
@@ -48,32 +50,40 @@ Then launch **Regio** from the application menu.
 ```bash
 sudo install -m755 target/release/regio /usr/local/bin/
 sudo install -Dm644 data/io.github.eonardol.regio.desktop /usr/share/applications/
+sudo install -Dm644 data/io.github.eonardol.regio.capture.desktop /usr/share/applications/
 sudo install -Dm644 data/icons/io.github.eonardol.regio.svg /usr/share/icons/hicolor/scalable/apps/
 ```
 
-### Flatpak
+## Usage
+
+### Tray mode
 
 ```bash
-flatpak-builder build-dir flatpak/io.github.eonardol.regio.yml
-flatpak build-export repo build-dir
-flatpak install --user repo io.github.eonardol.regio
+regio
 ```
 
-## Quick start
+Launches Regio in the system tray. Click **Capture screenshot** from the tray menu to capture a region.
 
-1. Launch Regio — it sits in the system tray
-2. Press **Shift+F12** (or click "Cattura screenshot" in the tray menu)
-3. Click and drag to select a region on screen
-4. Release — a toolbar appears with the selected image
-5. Choose **Copia** (clipboard), **Salva** (file dialog), or **Annulla**
-
-## Build deb
+### Direct capture mode
 
 ```bash
-cargo deb
+regio --capture
 ```
 
-The `.deb` will be in `target/debian/`.
+Captures a region immediately and exits. Assign this to a system keyboard shortcut:
+
+**Linux Mint / Cinnamon:** System Settings → Keyboard → Shortcuts → Custom Shortcuts → Add custom shortcut. Set command to `regio --capture` and choose any key combination.
+
+**GNOME:** Settings → Keyboard → View and Customize Shortcuts → Custom Shortcuts.
+
+**Other DEs:** Use your desktop environment's keyboard shortcut configuration tool.
+
+### Quick start
+
+1. **Launch** Regio (tray mode or `--capture`)
+2. **Click and drag** to select a region on screen
+3. **Release** — a toolbar appears with the selected image
+4. Choose **Copy** (clipboard), **Save** (file dialog), **OCR** (text recognition), or **Cancel**
 
 ## Internationalization
 
@@ -90,3 +100,22 @@ automatically show Italian text when the `.mo` file is installed (included in th
 ## License
 
 GPL-3.0-only
+
+## Open Source Credits
+
+Regio stands on the shoulders of these open-source projects:
+
+| Project | License | Used for |
+|---------|---------|----------|
+| [Rust](https://www.rust-lang.org/) | MIT / Apache 2.0 | Programming language |
+| [GTK3](https://www.gtk.org/) | LGPL-2.1+ | UI toolkit |
+| [Tesseract OCR](https://github.com/tesseract-ocr/tesseract) | Apache 2.0 | Text recognition engine |
+| [Leptonica](http://www.leptonica.com/) | BSD-2 | Image processing (Tesseract dependency) |
+| [tray-icon](https://crates.io/crates/tray-icon) | MIT | System tray icon |
+| [screenshots](https://crates.io/crates/screenshots) | MIT | Screen capture |
+| [arboard](https://crates.io/crates/arboard) | MIT / Apache 2.0 | Clipboard access |
+| [gtk3-rs](https://gtk-rs.org/) | MIT / Apache 2.0 | Rust GTK3 bindings |
+| [image](https://crates.io/crates/image) | MIT / Apache 2.0 | Image manipulation |
+| [DeepSeek V4 Flash](https://deepseek.com/) | — | AI-assisted code generation |
+
+Built with [DeepSeek V4 Flash](https://deepseek.com/) via [OpenCode](https://opencode.ai/).

@@ -21,8 +21,8 @@ msgid "Capture cancelled"
 msgstr "Cattura annullata"
 
 #: main.rs
-msgid "A modern screenshot tool for Linux inspired by the Windows 11 Snipping Tool."
-msgstr "Uno strumento moderno per screenshot su Linux ispirato allo Strumento di cattura di Windows 11."
+msgid "A screenshot tool for Linux with OCR."
+msgstr "Uno strumento per screenshot su Linux con OCR."
 
 #: overlay.rs
 msgid "Regio Screenshot"
@@ -55,3 +55,19 @@ msgstr "Cattura screenshot"
 #: tray.rs
 msgid "Quit"
 msgstr "Esci"
+
+#: toolbar.rs
+msgid "OCR"
+msgstr "OCR"
+
+#: toolbar.rs
+msgid "Scanning…"
+msgstr "Scansione…"
+
+#: toolbar.rs
+msgid "Copied"
+msgstr "Copiato"
+
+#: tray.rs
+msgid "About Regio v{}"
+msgstr "Informazioni su Regio v{}"

@@ -210,12 +210,7 @@ impl Overlay {
         if let Some(gdk_win) = window.window() {
             if let Some(cursor) = gdk::Cursor::for_display(&window.display(), gdk::CursorType::Crosshair) {
                 gdk_win.set_cursor(Some(&cursor));
-                println!("[DEBUG] Crosshair cursor set");
-            } else {
-                println!("[DEBUG] Could not create crosshair cursor");
             }
-        } else {
-            println!("[DEBUG] window.window() returned None — window not realized?");
         }
 
         Self { window }

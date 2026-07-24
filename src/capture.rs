@@ -33,3 +33,48 @@ impl ScreenCapture {
         sub.to_image()
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_crop_region_full() {
+        let img = RgbaImage::from_raw(100, 100, vec![0u8; 100 * 100 * 4]).unwrap();
+        let cropped = ScreenCapture::crop_region(&img, 0, 0, 100, 100);
+        assert_eq!(cropped.width(), 100);
+        assert_eq!(cropped.height(), 100);
+    }
+
+    #[test]
+    fn test_crop_region_partial() {
+        let img = RgbaImage::from_raw(100, 100, vec![0u8; 100 * 100 * 4]).unwrap();
+        let cropped = ScreenCapture::crop_region(&img, 10, 20, 30, 40);
+        assert_eq!(cropped.width(), 30);
+        assert_eq!(cropped.height(), 40);
+    }
+
+    #[test]
+    fn test_crop_region_clamps_negative() {
+        let img = RgbaImage::from_raw(100, 100, vec![0u8; 100 * 100 * 4]).unwrap();
+        let cropped = ScreenCapture::crop_region(&img, -10, -20, 50, 60);
+        assert_eq!(cropped.width(), 50);
+        assert_eq!(cropped.height(), 60);
+    }
+
+    #[test]
+    fn test_crop_region_out_of_bounds() {
+        let img = RgbaImage::from_raw(100, 100, vec![0u8; 100 * 100 * 4]).unwrap();
+        let cropped = ScreenCapture::crop_region(&img, 80, 80, 100, 100);
+        assert_eq!(cropped.width(), 20);
+        assert_eq!(cropped.height(), 20);
+    }
+
+    #[test]
+    fn test_crop_region_pixel_accuracy() {
+        let mut img = RgbaImage::new(10, 10);
+        img.put_pixel(5, 5, image::Rgba([255, 0, 0, 255]));
+        let cropped = ScreenCapture::crop_region(&img, 5, 5, 1, 1);
+        assert_eq!(cropped.get_pixel(0, 0), &image::Rgba([255, 0, 0, 255]));
+    }
+}

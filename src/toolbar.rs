@@ -1,7 +1,6 @@
 use image::RgbaImage;
 use gtk::prelude::*;
 use gdk::prelude::MonitorExt;
-use glib::translate::ToGlibPtr;
 use gtk::{
     Window, WindowType, Button, FileChooserDialog, FileChooserAction, ResponseType,
     Box as GtkBox, Orientation, FileFilter, DrawingArea, Frame, Label, Image as GtkImage,
@@ -147,10 +146,7 @@ impl Toolbar {
             let display = window.display();
             if let Some(monitor) = display.monitor_at_point(px, py) {
                 let rect = monitor.geometry();
-                unsafe {
-                    let r = rect.to_glib_none().0;
-                    ((*r).x, (*r).y, (*r).width, (*r).height)
-                }
+                (rect.x(), rect.y(), rect.width(), rect.height())
             } else {
                 (0, 0, 1920, 1080)
             }
@@ -245,7 +241,7 @@ impl Toolbar {
                     let result = eng.recognize(&img);
                     let text = match result {
                         Ok(t) => t,
-                        Err(e) => { eprintln!("OCR error: {}", e); String::new() }
+                        Err(e) => format!("__ERROR__{}", e),
                     };
                     let _ = tx.send(text);
                 });
@@ -302,7 +298,18 @@ impl Toolbar {
                     btn2.set_sensitive(true);
                     btn2.set_label(&tr::tr!("OCR"));
 
-                    if !text.is_empty() {
+                    if text.starts_with("__ERROR__") {
+                        let err_msg = text.strip_prefix("__ERROR__").unwrap_or("OCR failed");
+                        tl.set_markup(&format!("<span color='red'>✗ {}</span>", err_msg));
+                        tf.show();
+                        let win4 = win3.clone();
+                        glib::idle_add_local(move || {
+                            win4.set_resizable(true);
+                            win4.resize(1, 1);
+                            win4.set_resizable(false);
+                            glib::ControlFlow::Break
+                        });
+                    } else if !text.is_empty() {
                         copy_text_to_clipboard(&text);
                         let snippet = if text.len() > 60 {
                             format!("{}…", &text[..60])

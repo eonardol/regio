@@ -25,5 +25,10 @@ jobs:
       - name: Build
         run: cargo build --release --verbose
 
-      - name: Check desktop file
-        run: desktop-file-validate data/io.github.eonardol.regio.desktop
+      - name: Validate desktop files
+        run: |
+          desktop-file-validate data/io.github.eonardol.regio.desktop
+          desktop-file-validate data/io.github.eonardol.regio.capture.desktop
+
+      - name: Run tests
+        run: cargo test

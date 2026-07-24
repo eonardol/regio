@@ -4,15 +4,28 @@
 
 ### Added
 - System tray icon with context menu (Capture / About / Quit)
-- Global hotkey: Shift+F12 to trigger capture
+- Direct capture mode: `regio --capture` for keyboard shortcut assignment
 - Fullscreen region selection overlay with crosshair cursor
 - Selection rectangle with semi-transparent mask and blue border
-- Toolbar with image preview and Copia / Salva / Annulla buttons
+- Toolbar with image preview and Copy / Save / OCR / Cancel buttons
 - Copy selected region to clipboard (arboard)
 - Save selected region as PNG via file dialog
-- Escape to cancel selection
-- About menu item showing version info
-- Flatpak & Debian packaging support
-- AppStream metainfo for software center integration
-- Internationalization with gettext (Italian translation included)
-- Italian desktop entry for Cinnamon menu
+- OCR via Tesseract (leptess) with scan animation and toast notification
+- About dialog with version info
+- Internationalization: Italian, Spanish, French, German, Portuguese
+- Desktop entries localized in 5 languages
+- AppStream metainfo with localized descriptions
+- Debian packaging with cargo-deb
+- Flatpak manifest
+- CI pipeline (GitHub Actions)
+
+### Changed
+- Icon: selector style with blue corner handles + letter R
+- Tray icon: simplified B&W with R, rendered at 24×24
+- Window: non-resizable, centered preview, Utility type hint
+- Removed global-hotkey dependency in favor of `--capture` flag
+
+### Fixed
+- Toolbar monitor geometry: replaced unsafe pointer dereference with safe accessors
+- OCR mutex: replaced unwrap with expect for better error messages
+- OCR errors: now displayed as red error toast in the GUI

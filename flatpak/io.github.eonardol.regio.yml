@@ -15,8 +15,15 @@ modules:
       - cargo build --release
       - install -Dm755 target/release/regio /app/bin/regio
       - install -Dm644 data/io.github.eonardol.regio.desktop /app/share/applications/
+      - install -Dm644 data/io.github.eonardol.regio.capture.desktop /app/share/applications/
       - install -Dm644 data/io.github.eonardol.regio.metainfo.xml /app/share/metainfo/
       - install -Dm644 data/icons/io.github.eonardol.regio.svg /app/share/icons/hicolor/scalable/apps/
+      - install -Dm644 data/icons/io.github.eonardol.regio.png /app/share/icons/hicolor/64x64/apps/
+      - install -Dm644 data/locale/it/LC_MESSAGES/regio.mo /app/share/locale/it/LC_MESSAGES/regio.mo
+      - install -Dm644 data/locale/es/LC_MESSAGES/regio.mo /app/share/locale/es/LC_MESSAGES/regio.mo
+      - install -Dm644 data/locale/fr/LC_MESSAGES/regio.mo /app/share/locale/fr/LC_MESSAGES/regio.mo
+      - install -Dm644 data/locale/de/LC_MESSAGES/regio.mo /app/share/locale/de/LC_MESSAGES/regio.mo
+      - install -Dm644 data/locale/pt/LC_MESSAGES/regio.mo /app/share/locale/pt/LC_MESSAGES/regio.mo
     sources:
       - type: dir
         path: .

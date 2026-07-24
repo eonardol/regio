@@ -13,7 +13,7 @@ Includes OCR via Tesseract and system tray integration.
   text is copied to clipboard
 - Copy to clipboard or save as PNG via file dialog
 - Minimal GTK3 interface — no bloated dependencies
-- Italian localization
+- Localized in 5 languages: Italiano, Español, Français, Deutsch, Português
 
 ## Dependencies
 
@@ -52,6 +52,12 @@ sudo install -m755 target/release/regio /usr/local/bin/
 sudo install -Dm644 data/io.github.eonardol.regio.desktop /usr/share/applications/
 sudo install -Dm644 data/io.github.eonardol.regio.capture.desktop /usr/share/applications/
 sudo install -Dm644 data/icons/io.github.eonardol.regio.svg /usr/share/icons/hicolor/scalable/apps/
+sudo install -Dm644 data/icons/io.github.eonardol.regio.png /usr/share/icons/hicolor/64x64/apps/
+sudo install -Dm644 data/io.github.eonardol.regio.metainfo.xml /usr/share/metainfo/
+for lang in it es fr de pt; do \
+  sudo install -Dm644 "data/locale/$lang/LC_MESSAGES/regio.mo" "/usr/share/locale/$lang/LC_MESSAGES/regio.mo"; \
+done
+sudo update-icon-caches /usr/share/icons/hicolor/
 ```
 
 ## Usage
@@ -87,15 +93,17 @@ Captures a region immediately and exits. Assign this to a system keyboard shortc
 
 ## Internationalization
 
-Regio uses gettext for translations. If your system language is Italian, the UI will
-automatically show Italian text when the `.mo` file is installed (included in the .deb).
+Regio uses gettext for translations. The UI automatically adapts to your system language
+(currently supports Italian, Spanish, French, German, Portuguese). Locale files are included
+in the `.deb` package.
 
 ### Adding a new language
 
 1. Copy `po/regio.pot` to `po/<lang>.po`
 2. Translate the strings
-3. Rebuild: `cargo build` compiles `.po` → `.mo` automatically
+3. Compile: `msgfmt po/<lang>.po -o data/locale/<lang>/LC_MESSAGES/regio.mo`
 4. Update `Cargo.toml` deb assets to include the new locale
+5. Update `data/` desktop files and `data/io.github.eonardol.regio.metainfo.xml` with localized strings
 
 ## License
 

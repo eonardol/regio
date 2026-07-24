@@ -3,6 +3,20 @@ use std::cell::Cell;
 use gtk::prelude::*;
 use gtk::{Window, WindowType, DrawingArea, EventBox};
 use gdk::prelude::GdkContextExt;
+use cairo::Operator;
+
+fn theme_overlay_color() -> (f64, f64, f64, f64) {
+    let names = ["accent_bg_color", "theme_selected_bg_color", "selected_bg_color"];
+    let dummy = gtk::Window::new(WindowType::Toplevel);
+    let ctx = dummy.style_context();
+    for name in &names {
+        if let Some(c) = ctx.lookup_color(name) {
+            return (c.red(), c.green(), c.blue(), 0.4);
+        }
+    }
+    // fallback: blue from desktop icon #3584e4 at 40% opacity
+    (0.208, 0.518, 0.894, 0.4)
+}
 
 #[derive(Clone, Copy)]
 pub struct Selection {
@@ -23,6 +37,8 @@ impl Overlay {
         where F1: Fn(Selection) + 'static,
               F2: Fn() + 'static
     {
+        let overlay_color = theme_overlay_color();
+
         let pixbuf = gdk_pixbuf::Pixbuf::from_bytes(
             &glib::Bytes::from(&rgba_data),
             gdk_pixbuf::Colorspace::Rgb,
@@ -162,20 +178,20 @@ impl Overlay {
             let ex = Rc::clone(&end_x);
             let ey = Rc::clone(&end_y);
             let sel = Rc::clone(&selecting);
-            let img_w = width;
-            let img_h = height;
+            let (or, og, ob, oa) = overlay_color;
             drawing.connect_draw(move |_, cr| {
                 cr.set_source_pixbuf(&pixbuf, 0.0, 0.0);
                 let _ = cr.paint();
 
+                // colored overlay on entire window
+                cr.set_operator(Operator::Over);
+                cr.set_source_rgba(or, og, ob, oa);
+                cr.paint().ok();
+
                 let (x1, y1) = (sx.get(), sy.get());
                 let (x2, y2) = (ex.get(), ey.get());
-                let is_selecting = sel.get();
 
-                if !is_selecting && x1 == x2 && y1 == y2 {
-                    return glib::Propagation::Proceed;
-                }
-
+                // normalize selection rect
                 let (mut rx, mut ry) = (x1, y1);
                 let (mut rw, mut rh) = (x2, y2);
                 if rx > rw { std::mem::swap(&mut rx, &mut rw); }
@@ -183,18 +199,16 @@ impl Overlay {
                 let w = rw - rx;
                 let h = rh - ry;
 
-                cr.set_operator(cairo::Operator::Over);
-                cr.set_source_rgba(0.0, 0.0, 0.0, 0.45);
+                if sel.get() && w > 0 && h > 0 {
+                    // punch out selection area to reveal underlying screenshot
+                    cr.set_operator(Operator::Clear);
+                    cr.rectangle(rx as f64, ry as f64, w as f64, h as f64);
+                    let _ = cr.fill();
 
-                cr.rectangle(0.0, 0.0, img_w as f64, ry as f64);
-                cr.rectangle(0.0, (ry + h) as f64, img_w as f64, (img_h - ry - h) as f64);
-                cr.rectangle(0.0, ry as f64, rx as f64, h as f64);
-                cr.rectangle((rx + w) as f64, ry as f64, (img_w - rx - w) as f64, h as f64);
-                let _ = cr.fill();
-
-                cr.set_source_rgb(0.2, 0.6, 1.0);
-                cr.set_line_width(2.0);
-                if w > 0 && h > 0 {
+                    // selection border
+                    cr.set_operator(Operator::Over);
+                    cr.set_source_rgb(1.0, 1.0, 1.0);
+                    cr.set_line_width(2.0);
                     let r = (w.min(h) as f64 * 0.03).clamp(1.0, 8.0);
                     rounded_rectangle(cr, rx as f64, ry as f64, w as f64, h as f64, r);
                     let _ = cr.stroke();

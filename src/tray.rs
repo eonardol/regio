@@ -52,8 +52,14 @@ impl Tray {
             let tx = tx.clone();
             std::thread::spawn(move || {
                 loop {
-                    if let Ok(TrayIconEvent::DoubleClick { .. } | TrayIconEvent::Click { .. }) = TrayIconEvent::receiver().recv() {
-                        let _ = tx.send(TrayAction::Capture);
+                    if let Ok(event) = TrayIconEvent::receiver().recv() {
+                        match event {
+                            TrayIconEvent::Click { button: tray_icon::MouseButton::Left, .. }
+                            | TrayIconEvent::DoubleClick { .. } => {
+                                let _ = tx.send(TrayAction::Capture);
+                            }
+                            _ => {}
+                        }
                     }
                 }
             });

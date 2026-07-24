@@ -300,7 +300,7 @@ impl Toolbar {
 
                     if text.starts_with("__ERROR__") {
                         let err_msg = text.strip_prefix("__ERROR__").unwrap_or("OCR failed");
-                        tl.set_markup(&format!("<span color='red'>✗ {}</span>", err_msg));
+                        tl.set_markup(&format!("<span color='red'>✗ {}</span>", glib::markup_escape_text(err_msg)));
                         tf.show();
                         let win4 = win3.clone();
                         glib::idle_add_local(move || {
@@ -312,9 +312,9 @@ impl Toolbar {
                     } else if !text.is_empty() {
                         copy_text_to_clipboard(&text);
                         let snippet = if text.len() > 60 {
-                            format!("{}…", &text[..60])
+                            format!("{}…", glib::markup_escape_text(&text[..60]))
                         } else {
-                            text.clone()
+                            glib::markup_escape_text(&text).to_string()
                         };
                         tl.set_markup(&format!("✓ {}: <i>{}</i>", tr::tr!("Copied"), snippet));
                         tf.show();

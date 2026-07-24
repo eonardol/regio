@@ -8,10 +8,21 @@ use gtk::prelude::*;
 use std::rc::Rc;
 use std::cell::RefCell;
 use std::sync::Arc;
+use std::os::unix::net::{UnixListener, UnixStream};
+use std::io::{Read, Write};
 use capture::ScreenCapture;
 use overlay::{Overlay, Selection};
 use toolbar::Toolbar;
 use ocr::OcrEngine;
+
+fn get_socket_path() -> std::path::PathBuf {
+    let mut path = std::env::var_os("XDG_RUNTIME_DIR")
+        .map(std::path::PathBuf::from)
+        .unwrap_or_else(|| std::env::temp_dir());
+    path.push("regio.sock");
+    path
+}
+
 
 fn main() {
     tr::tr_init!("/usr/share/locale");
@@ -23,26 +34,43 @@ fn main() {
     let ocr = OcrEngine::new().ok().map(Arc::new);
 
     if capture_mode {
-        let (rgba, w, h) = match ScreenCapture::capture_fullscreen() {
-            Ok(r) => (r.rgba, r.width, r.height),
-            Err(e) => { eprintln!("Capture error: {}", e); return; }
-        };
+        let socket_path = get_socket_path();
+        if let Ok(mut stream) = UnixStream::connect(&socket_path) {
+            let _ = stream.write_all(b"capture");
+            println!("Signaled existing Regio instance to capture.");
+            return;
+        }
+
+        let _ = std::fs::remove_file(&socket_path);
+        let listener = UnixListener::bind(&socket_path).ok();
+        if let Some(l) = &listener {
+            l.set_nonblocking(true).ok();
+        }
 
         let state = Rc::new(RefCell::new(AppState {
             overlay: None,
-            captured_image: Some(capture::CaptureData { rgba: rgba.clone(), width: w, height: h }),
+            captured_image: None,
             ocr,
+            active_operations: 0,
+            is_standalone: true,
         }));
 
-        let overlay = {
-            let state = Rc::clone(&state);
-            Overlay::new(
-                rgba, w, h,
-                move |sel| on_selection(sel, Rc::clone(&state), gtk::main_quit),
-                gtk::main_quit,
-            )
-        };
-        state.borrow_mut().overlay = Some(overlay);
+        trigger_capture(Rc::clone(&state));
+
+        let s = Rc::clone(&state);
+        glib::timeout_add_local(std::time::Duration::from_millis(50), move || {
+            if let Some(l) = &listener {
+                if let Ok((mut stream, _)) = l.accept() {
+                    let mut buf = [0; 16];
+                    if let Ok(n) = stream.read(&mut buf) {
+                        if buf[..n].starts_with(b"capture") {
+                            trigger_capture(Rc::clone(&s));
+                        }
+                    }
+                }
+            }
+            glib::ControlFlow::Continue
+        });
 
         gtk::main();
     } else {
@@ -56,12 +84,32 @@ fn main() {
             overlay: None,
             captured_image: None,
             ocr,
+            active_operations: 0,
+            is_standalone: false,
         }));
 
         let tray = tray::Tray::new();
 
+        let socket_path = get_socket_path();
+        let _ = std::fs::remove_file(&socket_path);
+        let listener = UnixListener::bind(&socket_path).ok();
+        if let Some(l) = &listener {
+            l.set_nonblocking(true).ok();
+        }
+
         let s = Rc::clone(&state);
         glib::timeout_add_local(std::time::Duration::from_millis(50), move || {
+            if let Some(l) = &listener {
+                if let Ok((mut stream, _)) = l.accept() {
+                    let mut buf = [0; 16];
+                    if let Ok(n) = stream.read(&mut buf) {
+                        if buf[..n].starts_with(b"capture") {
+                            trigger_capture(Rc::clone(&s));
+                        }
+                    }
+                }
+            }
+
             while let Ok(action) = tray.receiver.try_recv() {
                 match action {
                     tray::TrayAction::Capture => {
@@ -102,22 +150,58 @@ struct AppState {
     overlay: Option<Overlay>,
     captured_image: Option<capture::CaptureData>,
     ocr: Option<Arc<OcrEngine>>,
+    active_operations: usize,
+    is_standalone: bool,
 }
 
 fn trigger_capture(state: Rc<RefCell<AppState>>) {
+    if state.borrow().overlay.is_some() {
+        println!("Capture already in progress, ignoring request.");
+        return;
+    }
+
+    state.borrow_mut().active_operations += 1;
+
     let (rgba, w, h) = match ScreenCapture::capture_fullscreen() {
         Ok(r) => (r.rgba, r.width, r.height),
-        Err(e) => { eprintln!("Capture error: {}", e); return; }
+        Err(e) => { 
+            eprintln!("Capture error: {}", e);
+            let mut app = state.borrow_mut();
+            app.active_operations -= 1;
+            if app.is_standalone && app.active_operations == 0 {
+                gtk::main_quit();
+            }
+            return; 
+        }
     };
 
     let s = Rc::clone(&state);
     let s2 = Rc::clone(&state);
+    let s3 = Rc::clone(&state);
+
+    let is_done_flag = Rc::new(std::cell::Cell::new(false));
+    let on_done = move || {
+        if !is_done_flag.get() {
+            is_done_flag.set(true);
+            let mut app = s.borrow_mut();
+            app.active_operations = app.active_operations.saturating_sub(1);
+            if app.is_standalone && app.active_operations == 0 {
+                gtk::main_quit();
+            }
+        }
+    };
+
+    let on_done_cancel = on_done.clone();
+
     let overlay = Overlay::new(
         rgba.clone(), w, h,
-        move |sel: Selection| on_selection(sel, Rc::clone(&s), || {}),
+        move |sel: Selection| on_selection(sel, Rc::clone(&s2), on_done.clone()),
         move || {
-            s2.borrow_mut().overlay = None;
-            s2.borrow_mut().captured_image = None;
+            let mut app = s3.borrow_mut();
+            app.overlay = None;
+            app.captured_image = None;
+            drop(app);
+            on_done_cancel();
         },
     );
 

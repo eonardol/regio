@@ -33,6 +33,18 @@ impl Toolbar {
         window.set_type_hint(gdk::WindowTypeHint::Utility);
         window.set_resizable(false);
 
+        let is_done = Rc::new(Cell::new(false));
+        let cb_wrapper = {
+            let is_done = Rc::clone(&is_done);
+            let callback = callback.clone();
+            move |action| {
+                if !is_done.get() {
+                    is_done.set(true);
+                    callback(action);
+                }
+            }
+        };
+
         let vbox = GtkBox::new(Orientation::Vertical, 6);
         vbox.set_spacing(6);
         vbox.set_border_width(6);
@@ -169,7 +181,7 @@ impl Toolbar {
         let img = Arc::new(image);
 
         {
-            let cb = callback.clone();
+            let cb = cb_wrapper.clone();
             let img = Arc::clone(&img);
             let win = window.clone();
             copy_btn.connect_clicked(move |_| {
@@ -180,7 +192,7 @@ impl Toolbar {
         }
 
         {
-            let cb = callback.clone();
+            let cb = cb_wrapper.clone();
             let img = Arc::clone(&img);
             let win = window.clone();
             save_btn.connect_clicked(move |_| {
@@ -205,10 +217,12 @@ impl Toolbar {
                         cb(ToolbarAction::Saved(
                             path.to_string_lossy().to_string()
                         ));
+                        dialog.close();
+                        win.close();
+                        return;
                     }
                 }
                 dialog.close();
-                win.close();
             });
         }
 
@@ -337,17 +351,26 @@ impl Toolbar {
 
         {
             let win = window.clone();
-            let cb = callback.clone();
+            let cb = cb_wrapper.clone();
             cancel_btn.connect_clicked(move |_| {
                 cb(ToolbarAction::Cancelled);
                 win.close();
             });
         }
 
+        // Window manager X button
+        {
+            let cb = cb_wrapper.clone();
+            window.connect_delete_event(move |_, _| {
+                cb(ToolbarAction::Cancelled);
+                glib::Propagation::Proceed
+            });
+        }
+
         // ESC key to cancel
         {
             let win = window.clone();
-            let cb = callback.clone();
+            let cb = cb_wrapper.clone();
             window.connect_key_press_event(move |_, event| {
                 if event.keyval() == gdk::keys::constants::Escape {
                     cb(ToolbarAction::Cancelled);

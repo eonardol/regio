@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.eonardol.regio</id>
+  <name>Regio</name>
+  <summary>Capture screen regions like Windows 11</summary>
+  <developer_name>Leonardo</developer_name>
+  <url type="homepage">https://github.com/eonardol/regio</url>
+  <url type="bugtracker">https://github.com/eonardol/regio/issues</url>
+  <licenses>
+    <license>GPL-3.0-only</license>
+  </licenses>
+  <screenshots>
+    <screenshot type="default"></screenshot>
+  </screenshots>
+  <releases>
+    <release version="1.0.0" date="2026-07-24"/>
+  </releases>
+  <content_rating type="oars-1.1"/>
+  <description>
+    <p>Regio is a lightweight screenshot tool for Linux Mint inspired by the Windows 11 Snipping Tool. Features tray icon, global hotkey (Shift+F12), region selection overlay with crosshair cursor, image preview in toolbar, and quick copy/save actions.</p>
+  </description>
+</component>

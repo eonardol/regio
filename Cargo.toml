@@ -1,0 +1,41 @@
+[package]
+name = "regio"
+version = "1.0.0"
+edition = "2021"
+description = "Windows 11-like screenshot tool for Linux Mint"
+license = "GPL-3.0-only"
+repository = "https://github.com/eonardol/regio"
+homepage = "https://github.com/eonardol/regio"
+authors = ["Leonardo <eonardol@users.noreply.github.com>"]
+
+[package.metadata.deb]
+name = "regio"
+maintainer = "Leonardo <eonardol@users.noreply.github.com>"
+copyright = "2026 Leonardo"
+license-file = "LICENSE"
+extended-description = """Regio is a modern screenshot tool for Linux inspired by the Windows 11 Snipping Tool.
+It lives in the system tray and lets you capture screen regions with a global hotkey."""
+section = "utility"
+priority = "optional"
+assets = [
+    ["target/release/regio", "usr/bin/", "755"],
+    ["data/icons/io.github.eonardol.regio.png", "usr/share/icons/hicolor/64x64/apps/", "644"],
+    ["data/icons/io.github.eonardol.regio.svg", "usr/share/icons/hicolor/scalable/apps/", "644"],
+    ["data/io.github.eonardol.regio.desktop", "usr/share/applications/", "644"],
+    ["data/io.github.eonardol.regio.metainfo.xml", "usr/share/metainfo/", "644"],
+    ["data/locale/it/LC_MESSAGES/regio.mo", "usr/share/locale/it/LC_MESSAGES/", "644"],
+]
+
+[dependencies]
+gtk = { version = "0.18", features = ["v3_24"] }
+glib = "0.18"
+cairo-rs = "0.18"
+gdk = "0.18"
+gdk-pixbuf = "0.18"
+screenshots = "0.3"
+
+image = "0.25"
+global-hotkey = "0.6"
+arboard = "3.4"
+tray-icon = "0.24"
+tr = "0.1"

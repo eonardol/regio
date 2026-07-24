@@ -1,0 +1,57 @@
+# Regio - Screenshot tool
+# Copyright (C) 2026 Leonardo
+# This file is distributed under the same license as the regio package.
+# Leonardo <eonardol@users.noreply.github.com>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: regio 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/eonardol/regio/issues\n"
+"POT-Creation-Date: 2026-07-24\n"
+"PO-Revision-Date: 2026-07-24\n"
+"Last-Translator: Leonardo <eonardol@users.noreply.github.com>\n"
+"Language-Team: Italian <it@li.org>\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: main.rs
+msgid "Capture cancelled"
+msgstr "Cattura annullata"
+
+#: main.rs
+msgid "A modern screenshot tool for Linux inspired by the Windows 11 Snipping Tool."
+msgstr "Uno strumento moderno per screenshot su Linux ispirato allo Strumento di cattura di Windows 11."
+
+#: overlay.rs
+msgid "Regio Screenshot"
+msgstr "Regio Screenshot"
+
+#: toolbar.rs
+msgid "Copy"
+msgstr "Copia"
+
+#: toolbar.rs
+msgid "Save"
+msgstr "Salva"
+
+#: toolbar.rs
+msgid "Cancel"
+msgstr "Annulla"
+
+#: toolbar.rs
+msgid "Save screenshot"
+msgstr "Salva screenshot"
+
+#: toolbar.rs
+msgid "PNG Image"
+msgstr "Immagine PNG"
+
+#: tray.rs
+msgid "Capture screenshot"
+msgstr "Cattura screenshot"
+
+#: tray.rs
+msgid "Quit"
+msgstr "Esci"

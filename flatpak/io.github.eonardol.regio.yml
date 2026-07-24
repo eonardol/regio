@@ -1,0 +1,22 @@
+app-id: io.github.eonardol.regio
+runtime: org.gnome.Platform
+runtime-version: '45'
+sdk: org.gnome.Sdk
+command: regio
+finish-args:
+  - --socket=x11
+  - --share=ipc
+  - --device=dri
+  - --socket=system-bus
+modules:
+  - name: regio
+    buildsystem: simple
+    build-commands:
+      - cargo build --release
+      - install -Dm755 target/release/regio /app/bin/regio
+      - install -Dm644 data/io.github.eonardol.regio.desktop /app/share/applications/
+      - install -Dm644 data/io.github.eonardol.regio.metainfo.xml /app/share/metainfo/
+      - install -Dm644 data/icons/io.github.eonardol.regio.svg /app/share/icons/hicolor/scalable/apps/
+    sources:
+      - type: dir
+        path: .

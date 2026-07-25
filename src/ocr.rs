@@ -1,4 +1,6 @@
+use std::env;
 use std::io::Cursor;
+use std::path::Path;
 use std::sync::Mutex;
 use image::RgbaImage;
 
@@ -6,7 +8,32 @@ pub struct OcrEngine(Mutex<leptess::LepTess>);
 
 impl OcrEngine {
     pub fn new() -> Result<Self, Box<dyn std::error::Error>> {
-        let lt = leptess::LepTess::new(None, "eng")?;
+        let custom_path = env::var("TESSDATA_PREFIX").ok();
+
+        let candidate_paths = [
+            custom_path.as_deref(),
+            Some("/usr/share/tesseract-ocr/5/tessdata"),
+            Some("/usr/share/tesseract-ocr/4.00/tessdata"),
+            Some("/usr/share/tessdata"),
+        ];
+
+        let mut lt = None;
+
+        for path_opt in candidate_paths.into_iter().flatten() {
+            if Path::new(path_opt).exists() {
+                if let Ok(engine) = leptess::LepTess::new(Some(path_opt), "eng") {
+                    lt = Some(engine);
+                    break;
+                }
+            }
+        }
+
+        // Fallback: se nessun percorso specifico ha funzionato, prova la risoluzione automatica (None)
+        let lt = match lt {
+            Some(engine) => engine,
+            None => leptess::LepTess::new(None, "eng")?,
+        };
+
         Ok(Self(Mutex::new(lt)))
     }
 
@@ -29,12 +56,12 @@ mod tests {
     #[test]
     fn test_ocr_engine_creation() {
         let engine = OcrEngine::new();
-        assert!(engine.is_ok(), "Tesseract should be installed for tests");
+        assert!(engine.is_ok(), "Tesseract non trovato o lingua 'eng' mancante");
     }
 
     #[test]
     fn test_recognize_empty_image() {
-        let engine = OcrEngine::new().expect("Tesseract required");
+        let engine = OcrEngine::new().expect("Tesseract richiesto per i test");
         let img = RgbaImage::new(100, 100);
         let result = engine.recognize(&img);
         assert!(result.is_ok());
@@ -43,7 +70,7 @@ mod tests {
 
     #[test]
     fn test_recognize_white_image() {
-        let engine = OcrEngine::new().expect("Tesseract required");
+        let engine = OcrEngine::new().expect("Tesseract richiesto per i test");
         let img = RgbaImage::from_pixel(100, 100, image::Rgba([255, 255, 255, 255]));
         let result = engine.recognize(&img);
         assert!(result.is_ok());

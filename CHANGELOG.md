@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.0.1] - 2026-07-25
+
+### Fixed
+- OCR: Added dynamic fallback for `tessdata` paths to prevent Tesseract engine initialization errors.
+- Packaging: Added missing native C library dependencies (`libtesseract`, `libleptonica`) to the `.deb` package with backward compatibility (Mint 21/22).
+
 ## [1.0.0] - 2026-07-24
 
 ### Added

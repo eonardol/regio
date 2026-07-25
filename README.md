@@ -6,14 +6,6 @@ A lightweight screenshot tool inspired by the Windows 11 Snipping Tool.
 Built specifically for Linux Mint, but it may work on other Desktop Environments (currently untested).
 Includes OCR via Tesseract and system tray integration.
 
-## Demo
-
-**Standard Capture**
-![Standard Image Copy](assets/regio-copy.gif)
-
-**Text Recognition (OCR)**
-![OCR Feature](assets/regio-ocr.gif)
-
 ## Features
 
 - **Extremely easy and immediate to use**
@@ -25,6 +17,14 @@ Includes OCR via Tesseract and system tray integration.
 - **System tray integration** with context menu and **Start at login** (autostart) option
 - **Minimal GTK3 interface** — no bloated dependencies
 - **Localized in 5 languages:** Italiano, Español, Français, Deutsch, Português
+
+## Demo
+
+**Standard Capture**
+![Standard Image Copy](assets/regio-copy.gif)
+
+**Text Recognition (OCR)**
+![OCR Feature](assets/regio-ocr.gif)
 
 ## Dependencies
 

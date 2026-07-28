@@ -44,31 +44,24 @@ cargo build --release
 
 ## Install
 
-### Debian package (recommended)
+### From a release (recommended)
+
+1. Go to the [releases page](https://github.com/eonardol/regio/releases)
+2. Download the package for your distro:
+   - **Linux Mint / Ubuntu 22.04**: `regio-ubuntu-22.04-amd64.deb`
+   - **Ubuntu 24.04+**: `regio-ubuntu-24.04-amd64.deb`
+3. Install: `sudo apt install ./regio-*.deb`
+
+Alternatively, download the `.tar.gz` with the standalone binary and extract it to `/usr/local/bin/`.
+
+### Build from source
 
 ```bash
-cargo install cargo-deb
-cargo deb
-sudo apt install ./target/debian/regio_1.0.0_amd64.deb
-```
-
-Then launch **Regio** from the application menu.
-
-> **To uninstall:** `sudo apt remove regio`
-
-### Manual
-
-```bash
+sudo apt install libgtk-3-dev libdbus-1-dev pkg-config \
+  libx11-dev libayatana-appindicator3-dev \
+  libleptonica-dev libtesseract-dev tesseract-ocr tesseract-ocr-eng
+cargo build --release
 sudo install -m755 target/release/regio /usr/local/bin/
-sudo install -Dm644 data/io.github.eonardol.regio.desktop /usr/share/applications/
-sudo install -Dm644 data/io.github.eonardol.regio.capture.desktop /usr/share/applications/
-sudo install -Dm644 data/icons/io.github.eonardol.regio.svg /usr/share/icons/hicolor/scalable/apps/
-sudo install -Dm644 data/icons/io.github.eonardol.regio.png /usr/share/icons/hicolor/64x64/apps/
-sudo install -Dm644 data/io.github.eonardol.regio.metainfo.xml /usr/share/metainfo/
-for lang in it es fr de pt; do \
-  sudo install -Dm644 "data/locale/$lang/LC_MESSAGES/regio.mo" "/usr/share/locale/$lang/LC_MESSAGES/regio.mo"; \
-done
-sudo update-icon-caches /usr/share/icons/hicolor/
 ```
 
 ## Usage

@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.0.2] - 2026-07-28
+
+### Added
+- GitHub Actions CI: automated builds for Ubuntu 22.04 and 24.04 on tag push
+- Multi-distro support: .deb and .tar.gz for each platform
+- Runtime dependencies auto-detected via dpkg-shlibdeps ($auto)
+
+### Changed
+- .deb dependencies: replaced hardcoded list with automatic detection (`$auto`)
+
 ## [1.0.1] - 2026-07-25
 
 ### Fixed

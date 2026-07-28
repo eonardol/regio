@@ -1,6 +1,6 @@
 [package]
 name = "regio"
-version = "1.0.2"
+version = "1.0.3"
 edition = "2021"
 description = "Windows 11-like screenshot tool for Linux Mint with OCR"
 license = "GPL-3.0-only"

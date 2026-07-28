@@ -30,6 +30,8 @@ jobs:
 
       - name: Build release binary
         run: cargo build --release
+        env:
+          BINDGEN_EXTRA_CLANG_ARGS: "-include stdatomic.h"
 
       - name: Package .tar.gz
         run: |

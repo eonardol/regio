@@ -31,7 +31,7 @@ jobs:
       - name: Build release binary
         run: cargo build --release
         env:
-          BINDGEN_EXTRA_CLANG_ARGS: "-include stdatomic.h"
+          BINDGEN_EXTRA_CLANG_ARGS: "-std=c11 -include stdatomic.h"
 
       - name: Package .tar.gz
         run: |
@@ -41,6 +41,8 @@ jobs:
         run: |
           cargo deb
           mv target/debian/regio_*.deb regio-${{ matrix.os }}-amd64.deb
+        env:
+          BINDGEN_EXTRA_CLANG_ARGS: "-std=c11 -include stdatomic.h"
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
